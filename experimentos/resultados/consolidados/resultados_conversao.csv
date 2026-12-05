@@ -1,0 +1,2 @@
+execucoes,execucoes_validas,tempo_conversao_s_media,tempo_conversao_s_dp,tempo_conversao_s_min,tempo_conversao_s_max,tempo_conversao_s_validas,tempo_conversao_s_outliers,tempo_conversao_s_valores_outliers,nos_convertidos_media,nos_convertidos_dp,nos_convertidos_min,nos_convertidos_max,nos_convertidos_validas,nos_convertidos_outliers,nos_convertidos_valores_outliers
+5,5,0.000002113,0.000000021,0.000002093,0.000002135,3,2,0.000000620;0.000002727,10.000000000,0.000000000,10.000000000,10.000000000,5,0,
