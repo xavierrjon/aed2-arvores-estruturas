@@ -1,0 +1,19 @@
+# Compilação
+build/
+*.o
+*.out
+
+# Cobertura
+*.gcda
+*.gcno
+*.gcov
+*.info
+coverage/
+
+# Temporários
+*.tmp
+*.swp
+*~
+
+# Python
+__pycache__/
