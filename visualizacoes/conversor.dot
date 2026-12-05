@@ -1,0 +1,20 @@
+digraph Conversao {
+  graph [ordering=out];
+  node [fontname="Helvetica"];
+  n0 [label="/", shape=box, style="rounded,filled", fillcolor="#e8f4f8", fontname="Helvetica"];
+  n1 [label="docs", shape=box, style="rounded,filled", fillcolor="#e8f4f8", fontname="Helvetica"];
+  n2 [label="trabalhos", shape=box, style="rounded,filled", fillcolor="#e8f4f8", fontname="Helvetica"];
+  n3 [label="aed2.pdf", shape=box, style="rounded,filled", fillcolor="#e8f4f8", fontname="Helvetica"];
+  n2 -> n3 [label="filho", color="#2f855a"];
+  n4 [label="notas.txt", shape=box, style="rounded,filled", fillcolor="#e8f4f8", fontname="Helvetica"];
+  n2 -> n4 [label="irmao", color="#c05621", style=dashed];
+  n1 -> n2 [label="filho", color="#2f855a"];
+  n5 [label="img", shape=box, style="rounded,filled", fillcolor="#e8f4f8", fontname="Helvetica"];
+  n6 [label="foto.png", shape=box, style="rounded,filled", fillcolor="#e8f4f8", fontname="Helvetica"];
+  n5 -> n6 [label="filho", color="#2f855a"];
+  n7 [label="readme.txt", shape=box, style="rounded,filled", fillcolor="#e8f4f8", fontname="Helvetica"];
+  n5 -> n7 [label="irmao", color="#c05621", style=dashed];
+  n1 -> n5 [label="irmao", color="#c05621", style=dashed];
+  n0 -> n1 [label="filho", color="#2f855a"];
+  legenda [shape=note, label="Aresta solida: primeiro filho\nAresta tracejada: proximo irmao"];
+}

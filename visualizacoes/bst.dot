@@ -1,0 +1,25 @@
+digraph BST {
+  graph [ordering=out];
+  node [shape=circle, style=filled, fillcolor="#e8f4f8", fontname="Helvetica"];
+  n0 [label="50"];
+  n1 [label="30"];
+  n2 [label="20"];
+  n3 [label="10"];
+  n2 -> n3;
+  n4 [label="25"];
+  n2 -> n4;
+  n1 -> n2;
+  n5 [label="40"];
+  n6 [label="35"];
+  n5 -> n6;
+  n7 [label="45"];
+  n5 -> n7;
+  n1 -> n5;
+  n0 -> n1;
+  n8 [label="70"];
+  n9 [label="60"];
+  n8 -> n9;
+  n10 [label="80"];
+  n8 -> n10;
+  n0 -> n8;
+}

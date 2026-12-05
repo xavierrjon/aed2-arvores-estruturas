@@ -1,0 +1,19 @@
+digraph NAria {
+  graph [ordering=out];
+  node [fontname="Helvetica"];
+  n0 [label="//", shape=folder, style=filled, fillcolor="#f6e7b2", fontname="Helvetica"];
+  n0 -> n1;
+  n1 [label="docs/", shape=folder, style=filled, fillcolor="#f6e7b2", fontname="Helvetica"];
+  n1 -> n2;
+  n2 [label="trabalhos/", shape=folder, style=filled, fillcolor="#f6e7b2", fontname="Helvetica"];
+  n2 -> n5;
+  n5 [label="aed2.pdf\n(2048 B)", shape=note, style=filled, fillcolor="#dbeafe", fontname="Helvetica"];
+  n1 -> n4;
+  n4 [label="notas.txt\n(120 B)", shape=note, style=filled, fillcolor="#dbeafe", fontname="Helvetica"];
+  n0 -> n3;
+  n3 [label="img/", shape=folder, style=filled, fillcolor="#f6e7b2", fontname="Helvetica"];
+  n3 -> n6;
+  n6 [label="foto.png\n(4096 B)", shape=note, style=filled, fillcolor="#dbeafe", fontname="Helvetica"];
+  n0 -> n7;
+  n7 [label="readme.txt\n(80 B)", shape=note, style=filled, fillcolor="#dbeafe", fontname="Helvetica"];
+}

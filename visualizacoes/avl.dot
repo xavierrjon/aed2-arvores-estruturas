@@ -1,0 +1,25 @@
+digraph AVL {
+  graph [ordering=out];
+  node [shape=box, style="rounded,filled", fillcolor="#eaf7ea", fontname="Helvetica"];
+  n0 [label="50\nh=4 fb=1"];
+  n1 [label="30\nh=3 fb=0"];
+  n2 [label="20\nh=2 fb=0"];
+  n3 [label="10\nh=1 fb=0"];
+  n2 -> n3;
+  n4 [label="25\nh=1 fb=0"];
+  n2 -> n4;
+  n1 -> n2;
+  n5 [label="40\nh=2 fb=0"];
+  n6 [label="35\nh=1 fb=0"];
+  n5 -> n6;
+  n7 [label="45\nh=1 fb=0"];
+  n5 -> n7;
+  n1 -> n5;
+  n0 -> n1;
+  n8 [label="70\nh=2 fb=0"];
+  n9 [label="60\nh=1 fb=0"];
+  n8 -> n9;
+  n10 [label="80\nh=1 fb=0"];
+  n8 -> n10;
+  n0 -> n8;
+}

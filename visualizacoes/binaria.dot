@@ -1,0 +1,33 @@
+digraph Binaria {
+  graph [ordering=out];
+  node [shape=circle, fontname="Helvetica"];
+  n0 [label="50"];
+  n1 [label="30"];
+  n2 [label="20"];
+  n3 [shape=point,label=""];
+  n2 -> n3 [style=dashed];
+  n4 [shape=point,label=""];
+  n2 -> n4 [style=dashed];
+  n1 -> n2 [label="esq"];
+  n5 [label="40"];
+  n6 [shape=point,label=""];
+  n5 -> n6 [style=dashed];
+  n7 [shape=point,label=""];
+  n5 -> n7 [style=dashed];
+  n1 -> n5 [label="dir"];
+  n0 -> n1 [label="esq"];
+  n8 [label="70"];
+  n9 [label="60"];
+  n10 [shape=point,label=""];
+  n9 -> n10 [style=dashed];
+  n11 [shape=point,label=""];
+  n9 -> n11 [style=dashed];
+  n8 -> n9 [label="esq"];
+  n12 [label="80"];
+  n13 [shape=point,label=""];
+  n12 -> n13 [style=dashed];
+  n14 [shape=point,label=""];
+  n12 -> n14 [style=dashed];
+  n8 -> n12 [label="dir"];
+  n0 -> n8 [label="dir"];
+}

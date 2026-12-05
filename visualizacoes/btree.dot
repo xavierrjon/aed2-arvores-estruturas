@@ -1,0 +1,37 @@
+digraph BTree {
+  graph [ordering=out];
+  node [fontname="Helvetica"];
+  n0 [shape=record, style=filled, fillcolor="#fff8dc", label="<f0>|80|<f1>"];
+  n1 [shape=record, style=filled, fillcolor="#fff8dc", label="<f0>|40|<f1>"];
+  n2 [shape=record, style=filled, fillcolor="#fff8dc", label="<f0>|20|<f1>"];
+  n3 [shape=record, style=filled, fillcolor="#fff8dc", label="<f0>|10|<f1>"];
+  n2:f0 -> n3;
+  n4 [shape=record, style=filled, fillcolor="#fff8dc", label="<f0>|30|<f1>"];
+  n2:f1 -> n4;
+  n1:f0 -> n2;
+  n5 [shape=record, style=filled, fillcolor="#fff8dc", label="<f0>|60|<f1>"];
+  n6 [shape=record, style=filled, fillcolor="#fff8dc", label="<f0>|50|<f1>"];
+  n5:f0 -> n6;
+  n7 [shape=record, style=filled, fillcolor="#fff8dc", label="<f0>|70|<f1>"];
+  n5:f1 -> n7;
+  n1:f1 -> n5;
+  n0:f0 -> n1;
+  n8 [shape=record, style=filled, fillcolor="#fff8dc", label="<f0>|120|<f1>"];
+  n9 [shape=record, style=filled, fillcolor="#fff8dc", label="<f0>|100|<f1>"];
+  n10 [shape=record, style=filled, fillcolor="#fff8dc", label="<f0>|90|<f1>"];
+  n9:f0 -> n10;
+  n11 [shape=record, style=filled, fillcolor="#fff8dc", label="<f0>|110|<f1>"];
+  n9:f1 -> n11;
+  n8:f0 -> n9;
+  n12 [shape=record, style=filled, fillcolor="#fff8dc", label="<f0>|140|<f1>|160|<f2>|180|<f3>"];
+  n13 [shape=record, style=filled, fillcolor="#fff8dc", label="<f0>|130|<f1>"];
+  n12:f0 -> n13;
+  n14 [shape=record, style=filled, fillcolor="#fff8dc", label="<f0>|150|<f1>"];
+  n12:f1 -> n14;
+  n15 [shape=record, style=filled, fillcolor="#fff8dc", label="<f0>|170|<f1>"];
+  n12:f2 -> n15;
+  n16 [shape=record, style=filled, fillcolor="#fff8dc", label="<f0>|190|<f1>|200|<f2>"];
+  n12:f3 -> n16;
+  n8:f1 -> n12;
+  n0:f1 -> n8;
+}
