@@ -1,0 +1,77 @@
+OK: mkdir /docs
+OK: touch /docs/leia.txt
+OK: mkdir /docs/aed
+OK: touch /docs/aed/arvores.c
+OK: mkdir /fotos
+OK: touch /fotos/praia.jpg
+Árvore de diretórios:
+/
+  docs/
+    leia.txt (120 bytes)
+    aed/
+      arvores.c (2048 bytes)
+  fotos/
+    praia.jpg (5000 bytes)
+Arquivos: 3
+Diretórios (sem a raiz): 3
+Conteúdo de /docs:
+[arq]  leia.txt (120 bytes)
+[dir]  aed/
+Busca por nome 'leia.txt':
+[arq] /docs/leia.txt (120 bytes)
+Total: 1 resultado(s)
+Busca por nome 'inexistente.txt':
+(nenhum resultado)
+Busca por caminho: /docs/aed/arvores.c
+  tradicional: encontrado (4 comparações, 4 elementos analisados)
+  AVL: encontrado (1 comparações)
+Tamanho de /docs: 2168 bytes
+Informações de /docs:
+  id: 1
+  nome: docs
+  tipo: diretório
+  tamanho total: 2168 bytes
+  altura da subárvore: 3
+  pai: /
+  filhos diretos: 2
+DFS (pré-ordem) de /:
+[dir] /
+[dir] /docs
+[arq] /docs/leia.txt (120 bytes)
+[dir] /docs/aed
+[arq] /docs/aed/arvores.c (2048 bytes)
+[dir] /fotos
+[arq] /fotos/praia.jpg (5000 bytes)
+BFS de /:
+[dir] /
+[dir] /docs
+[dir] /fotos
+[arq] /docs/leia.txt (120 bytes)
+[dir] /docs/aed
+[arq] /fotos/praia.jpg (5000 bytes)
+[arq] /docs/aed/arvores.c (2048 bytes)
+Árvore n-ária original:
+/
+  docs/
+    leia.txt (120 bytes)
+    aed/
+      arvores.c (2048 bytes)
+  fotos/
+    praia.jpg (5000 bytes)
+Representação filho-esquerdo/irmão-direito:
+/
+  L:docs
+    L:leia.txt
+      R:aed
+        L:arvores.c
+    R:fotos
+      L:praia.jpg
+Equivalência dos percursos: VALIDADA
+OK: rm /docs/leia.txt
+ERRO: rmdir /docs: diretório não está vazio (use remoção recursiva)
+OK: rm -r /docs (3 nó(s) removido(s))
+Busca por caminho: /docs/aed/arvores.c
+  tradicional: não encontrado (1 comparações, 1 elementos analisados)
+  AVL: não encontrado (2 comparações)
+Arquivos: 1
+Diretórios (sem a raiz): 1

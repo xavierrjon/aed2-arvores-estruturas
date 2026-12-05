@@ -1,0 +1,24 @@
+# Cenário básico da aplicação: criação, listagem, buscas, tamanho e remoções.
+mkdir /docs
+touch /docs/leia.txt 120
+mkdir /docs/aed
+touch /docs/aed/arvores.c 2048
+mkdir /fotos
+touch /fotos/praia.jpg 5000
+tree
+count
+ls /docs
+find leia.txt
+find inexistente.txt
+path /docs/aed/arvores.c
+size /docs
+info /docs
+dfs
+bfs
+convert
+rm /docs/leia.txt
+rmdir /docs
+rm -r /docs
+path /docs/aed/arvores.c
+count
+quit
