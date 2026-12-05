@@ -2,15 +2,18 @@
 
 Trabalho de **Algoritmos e Estruturas de Dados II**
 
-- **Autor:** [NOME DO AUTOR]
-- **Disciplina / curso:** [DISCIPLINA] — [CURSO], [INSTITUIÇÃO]
-- **Professor:** [NOME DO PROFESSOR]
+- **Autores:** Johnny da Silva Xavier e Raíssa Martins de Oliveira
 - **Cenário escolhido:** gerenciamento de diretórios e arquivos (árvore N-ária + índice AVL)
 
-Biblioteca de árvores em C11 e uma aplicação que a utiliza: a hierarquia de
-diretórios e arquivos fica em uma **árvore N-ária**, e uma **árvore AVL** indexa
-os caminhos absolutos (chave = caminho, valor = nó da N-ária) para localizar
-elementos sem percorrer a hierarquia.
+Este projeto foi desenvolvido como atividade prática da disciplina de Algoritmos e Estruturas de Dados II, com o objetivo de implementar e avaliar diferentes estruturas de árvores, aplicando os conceitos em um sistema de gerenciamento de diretórios e arquivos.
+
+Biblioteca de árvores em C11 e uma aplicação que a utiliza: a hierarquia de diretórios e arquivos fica em uma **árvore N-ária**, e uma **árvore AVL** indexa os caminhos absolutos (chave = caminho, valor = nó da N-ária) para localizar elementos sem percorrer a hierarquia.
+
+## Relatório final
+
+O relatório completo do projeto, incluindo fundamentação teórica, implementação, metodologia dos experimentos e análise dos resultados, está disponível em:
+
+[📄 Acessar relatório final (PDF)](docs/relatorio-final.pdf)
 
 ## Sumário
 
@@ -22,9 +25,8 @@ elementos sem percorrer a hierarquia.
 6. [Testes, memória e cobertura](#testes-memória-e-cobertura)
 7. [Experimentos e gráficos](#experimentos-e-gráficos)
 8. [Visualização com Graphviz](#visualização-com-graphviz)
-9. [Resultados principais](#resultados-principais)
-10. [Comandos do Makefile](#comandos-do-makefile)
-11. [Limitações](#limitações)
+9. [Comandos do Makefile](#comandos-do-makefile)
+10. [Limitações](#limitações)
 
 ## Estruturas implementadas
 
@@ -41,10 +43,7 @@ elementos sem percorrer a hierarquia.
 | `src/main.c` | Ponto de entrada (abre o menu). |
 | `src/visualizar.c` | Exportação das estruturas para `.dot` (Graphviz). |
 
-As árvores binária, BST, AVL e Rubro-Negra são genéricas: recebem por parâmetro
-as funções de comparação e de liberação. Cada estrutura possui uma função de
-validação das suas propriedades, usada pelos testes, e contabiliza comparações
-para os experimentos.
+As árvores binária, BST, AVL e Rubro-Negra são genéricas: recebem por parâmetro as funções de comparação e de liberação. Cada estrutura possui uma função de validação das suas propriedades, usada pelos testes, e contabiliza comparações para os experimentos.
 
 ## Organização do repositório
 
@@ -60,10 +59,9 @@ para os experimentos.
 ├── experimentos/
 │   ├── scripts/            # Programas C, configuração, consolidação e gráficos
 │   └── resultados/
-│       ├── brutos/         # uma linha por execução individual
-│       ├── consolidados/   # médias, desvios, mínimos, máximos e outliers
+│       ├── brutos/         # Uma linha por execução individual
+│       ├── consolidados/   # Médias, desvios, mínimos, máximos e outliers
 │       ├── graficos/       # PNGs gerados a partir dos consolidados
-│       └── legado/         # resultados anteriores preservados
 ├── visualizacoes/          # Arquivos .dot e .png (make visualizar)
 └── docs/                   # Relatório final (PDF)
 ```
@@ -72,11 +70,13 @@ Os arquivos de compilação ficam em `build/` (ignorado pelo `.gitignore`).
 
 ## Requisitos
 
-- GCC (ou compilador C compatível com C11) e `make`
-- Python 3 com `matplotlib` (somente para `make graficos`)
-- `valgrind` (opcional, para `make valgrind`)
-- Graphviz, comando `dot` (opcional, para gerar os PNG)
-- `gcov` (incluído com o GCC) e, opcionalmente, `lcov`/`genhtml` para o relatório HTML de cobertura
+- GCC (ou compilador C compatível com C11) e `make`;
+- Python 3 com `matplotlib` (somente para `make graficos`);
+- `valgrind` (opcional, para `make valgrind`);
+- Graphviz, comando `dot` (opcional, para gerar os PNG);
+- `gcov` (incluído com o GCC) e, opcionalmente, `lcov`/`genhtml` para o relatório HTML de cobertura.
+
+**Compatibilidade:** todos os comandos de instalação, compilação, execução e experimentação apresentados neste documento são destinados a ambientes Linux. O projeto foi desenvolvido e testado no Fedora Linux 44.
 
 Instalação das dependências opcionais no Fedora:
 
@@ -97,22 +97,17 @@ sudo dnf install graphviz valgrind lcov python3-matplotlib
 | Relógio das medições | `clock_gettime(CLOCK_MONOTONIC)` |
 | Python dos gráficos | Python 3 com Matplotlib 3.10.8 |
 
-Os comandos executados na raiz do projeto foram `make all tests experiments` e
-`make all-experiments`. O ambiente acima foi obtido do próprio sistema em que
-os experimentos foram executados; nenhum dado de hardware foi inventado.
+Os comandos executados na raiz do projeto foram `make all tests experiments` e `make all-experiments`. O ambiente acima foi obtido do próprio sistema em que os experimentos foram executados; nenhum dado de hardware foi inventado.
 
-O intervalo de 10 segundos entre repetições serve para **espaçar as medições**.
-Ele não garante que a máquina esteja livre de interferências externas (outros
-processos, escalonamento, frequência da CPU, cache etc.). Por isso os resultados
-são apresentados com média, desvio-padrão e identificação de possíveis outliers.
+O intervalo de 10 segundos entre repetições serve para **espaçar as medições**. Ele não garante que a máquina esteja livre de interferências externas (outros processos, escalonamento, frequência da CPU, cache etc.). Por isso os resultados são apresentados com média, desvio-padrão e identificação de possíveis outliers.
 
 ## Compilação e execução
 
 Todos os comandos são executados na raiz do projeto.
 
 ```bash
-make            # compila a aplicação em build/trabalho_arvores
-make run        # compila (se preciso) e executa a aplicação interativa
+make            # Compila a aplicação em build/trabalho_arvores
+make run        # Compila (se preciso) e executa a aplicação interativa
 ```
 
 Também é possível executar o binário diretamente:
@@ -144,13 +139,9 @@ O menu interativo oferece:
 | 15 | Demonstrar operações das estruturas |
 | 0 | Sair |
 
-Regras da hierarquia: os nomes são únicos dentro de cada diretório, a raiz `/`
-não pode ser removida e diretórios não vazios só são removidos de forma recursiva
-(opção 8). Toda criação e remoção atualiza a árvore N-ária e o índice AVL juntos.
+Regras da hierarquia: os nomes são únicos dentro de cada diretório, a raiz `/` não pode ser removida e diretórios não vazios só são removidos de forma recursiva (opção 8). Toda criação e remoção atualiza a árvore N-ária e o índice AVL juntos.
 
-Trecho de uma sessão real (as linhas com o texto do menu foram omitidas; os
-valores digitados após `Opção:`, `Caminho:` e `Tamanho em bytes:` estão indicados
-nos comentários):
+Trecho de uma sessão real (as linhas com o texto do menu foram omitidas; os valores digitados após `Opção:`, `Caminho:` e `Tamanho em bytes:` estão indicados nos comentários):
 
 ```text
 Opção: 1                      (Caminho: /docs)
@@ -187,43 +178,25 @@ Opção: 0
 Aplicação encerrada.
 ```
 
-O executor de comandos textuais (`mkdir`, `touch`, `tree`, `count`, `ls`, `find`,
-`path`, `size`, `info`, `dfs`, `bfs`, `convert`, `rm`, `rmdir`, `rm -r`, `quit`) é
-usado pelos testes de integração; um exemplo está em
-`tests/casos_entrada/aplicacao_basica.txt`.
+O executor de comandos textuais (`mkdir`, `touch`, `tree`, `count`, `ls`, `find`, `path`, `size`, `info`, `dfs`, `bfs`, `convert`, `rm`, `rmdir`, `rm -r`, `quit`) é usado pelos testes de integração; um exemplo está em `tests/casos_entrada/aplicacao_basica.txt`.
 
 ## Testes, memória e cobertura
 
 ```bash
-make tests      # compila os testes
-make test       # compila e executa os testes
+make tests      # Compila os testes
+make test       # Compila e executa os testes
 ```
 
-O `test_runner` verifica todas as estruturas (binária, BST, AVL, Rubro-Negra,
-árvore B, N-ária e conversor), a aplicação e um teste de integração que executa
-`tests/casos_entrada/aplicacao_basica.txt` e compara a saída com
-`tests/saidas_esperadas/aplicacao_basica.txt`. Na execução registrada: **4.696
-verificações, 0 falhas**.
+O `test_runner` verifica todas as estruturas (binária, BST, AVL, Rubro-Negra, árvore B, N-ária e conversor), a aplicação e um teste de integração que executa `tests/casos_entrada/aplicacao_basica.txt` e compara a saída com `tests/saidas_esperadas/aplicacao_basica.txt`. Na execução registrada: **4.696 verificações, 0 falhas**.
 
 ```bash
-make valgrind   # executa os testes sob Valgrind
-make coverage   # cobertura com gcov (e relatório HTML, se houver lcov)
+make valgrind   # Executa os testes sob Valgrind
+make coverage   # Cobertura com gcov (e relatório HTML, se houver lcov)
 ```
 
-O relatório HTML fica em `build/coverage/html/index.html`. Cobertura registrada:
-**73,1% das linhas** (2.287 de 3.129) e **92,4% das funções** (254 de 275); o menor
-valor é `app.c`, com 55,8%, por conter fluxos de menu e de erro não exercitados
-pelos testes automatizados. No Valgrind, o executável de testes registrou 3.521
-alocações e 3.521 liberações, sem erros nem vazamentos. Esses números valem para
-os caminhos exercitados pelos testes.
+O relatório HTML fica em `build/coverage/html/index.html`. Cobertura registrada: **73,1% das linhas** (2.287 de 3.129) e **92,4% das funções** (254 de 275); o menor valor é `app.c`, com 55,8%, por conter fluxos de menu e de erro não exercitados pelos testes automatizados. No Valgrind, o executável de testes registrou 3.521 alocações e 3.521 liberações, sem erros nem vazamentos. Esses números valem para os caminhos exercitados pelos testes.
 
-Os experimentos 2, 3 e 4 também foram verificados sob Valgrind com
-`EXP_REPETICOES=1 EXP_INTERVALO_S=0` (para não somar o custo do Valgrind ao
-tempo): `exp_conversao` fez 36 alocações/liberações, `exp_aplicacao` 50.513 e
-`exp_btree` 265.415, todos com 0 bytes em uso ao final e 0 erros. O experimento 1
-não foi repetido sob Valgrind porque a BST degenerada de 100.000 nós executa
-inserção e busca quadráticas; as mesmas estruturas são exercitadas pelos testes
-automatizados.
+Os experimentos 2, 3 e 4 também foram verificados sob Valgrind com `EXP_REPETICOES=1 EXP_INTERVALO_S=0` (para não somar o custo do Valgrind ao tempo): `exp_conversao` fez 36 alocações/liberações, `exp_aplicacao` 50.513 e `exp_btree` 265.415, todos com 0 bytes em uso ao final e 0 erros. O experimento 1 não foi repetido sob Valgrind porque a BST degenerada de 100.000 nós executa inserção e busca quadráticas; as mesmas estruturas são exercitadas pelos testes automatizados.
 
 ## Experimentos e gráficos
 
@@ -231,15 +204,12 @@ automatizados.
 
 | Experimento | Cenários preservados | Métricas registradas por execução | CSV bruto |
 |---|---|---|---|
-| 1 — `exp_arvores` | BST, AVL e Rubro-Negra; N = 1.000, 10.000 e 100.000; inserção crescente e aleatória | altura, comparações médias por busca, tempo de inserção, tempo de busca | `experimentos/resultados/brutos/resultados_arvores_brutos.csv` |
-| 2 — `exp_btree` | Árvore B de ordens 4, 8 e 16 com 100.000 chaves | altura, nós visitados por busca, tempo de busca, total de nós | `experimentos/resultados/brutos/resultados_btree_brutos.csv` |
-| 3 — `exp_conversao` | Conversão N-ária → binária filho-esquerdo/irmão-direito (LCRS) | tempo de conversão, nós convertidos, validação da pré-ordem | `experimentos/resultados/brutos/resultados_conversao_brutos.csv` |
-| 4 — `exp_aplicacao` | Busca tradicional na hierarquia × busca no índice AVL | elementos cadastrados, consultas, tempo de construção, tempo total/médio, comparações médias, elementos analisados médios | `experimentos/resultados/brutos/resultados_aplicacao_brutos.csv` |
+| 1 — `exp_arvores` | BST, AVL e Rubro-Negra; N = 1.000, 10.000 e 100.000; inserção crescente e aleatória | Altura, comparações médias por busca, tempo de inserção, tempo de busca | `experimentos/resultados/brutos/resultados_arvores_brutos.csv` |
+| 2 — `exp_btree` | Árvore B de ordens 4, 8 e 16 com 100.000 chaves | Altura, nós visitados por busca, tempo de busca, total de nós | `experimentos/resultados/brutos/resultados_btree_brutos.csv` |
+| 3 — `exp_conversao` | Conversão N-ária → binária filho-esquerdo/irmão-direito (LCRS) | Tempo de conversão, nós convertidos, validação da pré-ordem | `experimentos/resultados/brutos/resultados_conversao_brutos.csv` |
+| 4 — `exp_aplicacao` | Busca tradicional na hierarquia × busca no índice AVL | Elementos cadastrados, consultas, tempo de construção, tempo total/médio, comparações médias, elementos analisados médios | `experimentos/resultados/brutos/resultados_aplicacao_brutos.csv` |
 
-As entradas são as mesmas para as estruturas comparadas. Em cada repetição as
-estruturas são **criadas do zero**, usadas, validadas e destruídas; nenhuma
-árvore é reutilizada entre repetições. As sementes aleatórias são fixas e
-documentadas em `experimentos/scripts/experimento_config.h`:
+As entradas são as mesmas para as estruturas comparadas. Em cada repetição as estruturas são **criadas do zero**, usadas, validadas e destruídas; nenhuma árvore é reutilizada entre repetições. As sementes aleatórias são fixas e documentadas em `experimentos/scripts/experimento_config.h`:
 
 - experimento 1: `20240517`;
 - experimento 2: `20240518`;
@@ -247,8 +217,7 @@ documentadas em `experimentos/scripts/experimento_config.h`:
 
 ### Repetições e intervalos
 
-A configuração padrão fica centralizada em
-`experimentos/scripts/experimento_config.h`:
+A configuração padrão fica centralizada em `experimentos/scripts/experimento_config.h`:
 
 ```c
 #define NUM_REPETICOES 5
@@ -257,18 +226,12 @@ A configuração padrão fica centralizada em
 
 - Cada cenário é executado **5 vezes**.
 - Entre duas execuções do mesmo cenário há uma espera real de **10 segundos**.
-- A espera acontece **fora** das regiões cronometradas: nunca é somada ao tempo
-  de inserção, busca ou conversão.
+- A espera acontece **fora** das regiões cronometradas: nunca é somada ao tempo de inserção, busca ou conversão.
 - Não há espera após a quinta e última execução do cenário.
-- O experimento 1 executa cada combinação (estrutura, N, ordem) como um cenário
-  independente. O experimento 2 faz o mesmo para cada ordem da árvore B. O
-  experimento 3 repete a conversão. O experimento 4 repete o bloco com as duas
-  abordagens sobre os mesmos dados e consultas.
-- O intervalo apenas espaça as medições; não há garantia de que o computador
-  esteja completamente livre de interferências externas.
+- O experimento 1 executa cada combinação (estrutura, N, ordem) como um cenário independente. O experimento 2 faz o mesmo para cada ordem da árvore B. O experimento 3 repete a conversão. O experimento 4 repete o bloco com as duas abordagens sobre os mesmos dados e consultas.
+- O intervalo apenas espaça as medições; não há garantia de que o computador esteja completamente livre de interferências externas.
 
-Os valores podem ser alterados sem recompilar, por opções de linha de comando
-ou variáveis de ambiente, mantendo 5 e 10 como padrões:
+Os valores podem ser alterados sem recompilar, por opções de linha de comando ou variáveis de ambiente, mantendo 5 e 10 como padrões:
 
 ```bash
 ./build/experimentos/exp_arvores --repeticoes 5 --intervalo 10
@@ -278,16 +241,14 @@ EXP_REPETICOES=3 EXP_INTERVALO_S=5 ./build/experimentos/exp_btree
 ### Como executar
 
 ```bash
-make experiments       # apenas compila os quatro programas
-make run-experiments   # executa os quatro com 5 repetições e 10 s entre elas
-make consolidate       # identifica outliers (IQR) e gera os CSVs consolidados
-make graficos          # consolida e gera os gráficos a partir dos consolidados
-make all-experiments   # fluxo completo: compila, executa, consolida e gera gráficos
+make experiments       # Apenas compila os quatro programas
+make run-experiments   # Executa os quatro com 5 repetições e 10 s entre elas
+make consolidate       # Identifica outliers (IQR) e gera os CSVs consolidados
+make graficos          # Consolida e gera os gráficos a partir dos consolidados
+make all-experiments   # Fluxo completo: compila, executa, consolida e gera gráficos
 ```
 
-`make all-experiments` interrompe o fluxo se algum experimento falhar, se uma
-validação de equivalência falhar, se houver busca divergente ou se o processo
-de consolidação encontrar dados incompletos.
+`make all-experiments` interrompe o fluxo se algum experimento falhar, se uma validação de equivalência falhar, se houver busca divergente ou se o processo de consolidação encontrar dados incompletos.
 
 Também é possível executar um programa isoladamente:
 
@@ -296,7 +257,8 @@ Também é possível executar um programa isoladamente:
 ./build/experimentos/exp_btree
 ./build/experimentos/exp_conversao
 ./build/experimentos/exp_aplicacao
-# parâmetros:
+
+# Parâmetros:
 ./build/experimentos/exp_aplicacao 50000 /tmp/aplicacao.csv
 ./build/experimentos/exp_arvores --csv /tmp/arvores.csv
 ./build/experimentos/exp_conversao --repeticoes 5 --intervalo 10
@@ -306,53 +268,36 @@ Também é possível executar um programa isoladamente:
 
 Para cada **cenário e métrica separadamente**:
 
-1. os valores são ordenados;
-2. calcula-se o primeiro quartil (Q1) e o terceiro quartil (Q3) por
-   **interpolação linear na posição `(n - 1) × p`**, com `p = 0,25` e `p = 0,75`
-   — com 5 valores, Q1 é o 2º valor ordenado e Q3 é o 4º;
-3. calcula-se `IQR = Q3 - Q1`;
-4. calculam-se os limites `Q1 - 1,5 × IQR` e `Q3 + 1,5 × IQR`;
-5. valores fora desses limites são registrados como possíveis outliers;
-6. esses valores são excluídos **somente das estatísticas finais** e
-   permanecem intactos nos CSVs brutos.
+1. Os valores são ordenados;
+2. Calcula-se o primeiro quartil (Q1) e o terceiro quartil (Q3) por **interpolação linear na posição `(n - 1) × p`**, com `p = 0,25` e `p = 0,75` — com 5 valores, Q1 é o 2º valor ordenado e Q3 é o 4º;
+3. Calcula-se `IQR = Q3 - Q1`;
+4. Calculam-se os limites `Q1 - 1,5 × IQR` e `Q3 + 1,5 × IQR`;
+5. Valores fora desses limites são registrados como possíveis outliers;
+6. Esses valores são excluídos **somente das estatísticas finais** e permanecem intactos nos CSVs brutos.
 
-O número de outliers e os próprios valores identificados são gravados nas
-colunas `<metrica>_outliers` e `<metrica>_valores_outliers` dos CSVs
-consolidados. Com apenas 5 execuções, o método tem limitações estatísticas; se
-nenhum valor ficar fora dos limites, todas as 5 medições são mantidas e isso é
-registrado normalmente (0 outliers).
+O número de outliers e os próprios valores identificados são gravados nas colunas `<metrica>_outliers` e `<metrica>_valores_outliers` dos CSVs consolidados. Com apenas 5 execuções, o método tem limitações estatísticas; se nenhum valor ficar fora dos limites, todas as 5 medições são mantidas e isso é registrado normalmente (0 outliers).
 
 ### Cálculo das estatísticas
 
 Depois do tratamento de outliers, para cada cenário e métrica:
 
-- **média aritmética** = soma das medições válidas ÷ quantidade de medições
-  válidas;
-- **desvio-padrão amostral** = `sqrt(Σ(xᵢ - média)² / (n - 1))`, em que `n` é a
-  quantidade de medições válidas;
-- **mínimo** e **máximo** são calculados sobre as medições válidas;
-- são registrados o total de execuções, o total de execuções válidas e quantos
-  outliers foram descartados.
+- **Média aritmética** = soma das medições válidas ÷ quantidade de medições válidas;
+- **Desvio-padrão amostral** = `sqrt(Σ(xᵢ - média)² / (n - 1))`, em que `n` é a quantidade de medições válidas;
+- **Mínimo** e **máximo** são calculados sobre as medições válidas;
+- São registrados o total de execuções, o total de execuções válidas e quantos outliers foram descartados.
 
-Métricas determinísticas (por exemplo, altura com a mesma entrada e a mesma
-ordem de inserção) aparecem com os valores observados; o desvio-padrão zero não
-deve ser interpretado como “variação de desempenho”, mas como ausência de
-variação naquela métrica.
+Métricas determinísticas (por exemplo, altura com a mesma entrada e a mesma ordem de inserção) aparecem com os valores observados; o desvio-padrão zero não deve ser interpretado como “variação de desempenho”, mas como ausência de variação naquela métrica.
 
 ### Organização dos resultados
 
 ```text
 experimentos/resultados/
-├── brutos/          # uma linha por execução individual, para auditoria
-├── consolidados/    # uma linha por cenário, com média, DP, mín./máx. e outliers
+├── brutos/          # Uma linha por execução individual, para auditoria
+├── consolidados/    # Uma linha por cenário, com média, DP, mín./máx. e outliers
 ├── graficos/        # PNGs gerados a partir dos consolidados
-└── legado/          # cópia dos resultados de única execução anteriores à mudança
 ```
 
-Os CSVs brutos preservam cada execução. Os CSVs consolidados **não sobrescrevem**
-os brutos: são gravados em outro diretório. Os gráficos usam exclusivamente os
-consolidados e mostram a média; quando faz sentido, usam o desvio-padrão como
-barra de erro.
+Os CSVs brutos preservam cada execução. Os CSVs consolidados **não sobrescrevem** os brutos: são gravados em outro diretório. Os gráficos usam exclusivamente os consolidados e mostram a média; quando faz sentido, usam o desvio-padrão como barra de erro.
 
 Arquivos consolidados em `experimentos/resultados/consolidados/`:
 
@@ -379,10 +324,9 @@ Gráficos gerados em `experimentos/resultados/graficos/`:
 make visualizar
 ```
 
-Gera em `visualizacoes/` os arquivos `.dot` de `binaria`, `bst`, `avl`,
-`rubro_negra`, `btree`, `n_aria` e `conversor`, e os `.png` correspondentes
-quando o comando `dot` está instalado (sem ele, só os `.dot` são gerados). Também
-é possível gerar uma estrutura isolada:
+Gera em `visualizacoes/` os arquivos `.dot` de `binaria`, `bst`, `avl`, `rubro_negra`, `btree`, `n_aria` e `conversor`, e os `.png` correspondentes quando o comando `dot` está instalado (sem ele, só os `.dot` são gerados).
+
+Também é possível gerar uma estrutura isolada:
 
 ```bash
 ./build/visualizar all visualizacoes
@@ -408,8 +352,7 @@ quando o comando `dot` está instalado (sem ele, só os `.dot` são gerados). Ta
 | `make valgrind` | Executa os testes sob Valgrind. |
 | `make clean` | Remove `build/` **e a pasta `visualizacoes/`**. |
 
-> Atenção: `make clean` também apaga `visualizacoes/`. Se quiser manter os
-> diagramas, copie a pasta antes ou rode `make visualizar` depois.
+> **Atenção:** `make clean` também apaga `visualizacoes/`. Se quiser manter os diagramas, copie a pasta antes ou rode `make visualizar` depois.
 
 ## Limitações
 
